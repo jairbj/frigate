@@ -6,7 +6,8 @@ on:
     branches:
       - dev
       - master
-      - cursor/export-stream-choice-6e74
+      - feat/dual-stream-recording
+      - cursor/dual-stream-0.18.3-271c
     paths-ignore:
       - "docs/**"
 
