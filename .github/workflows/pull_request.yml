@@ -68,6 +68,9 @@ jobs:
       - name: Build web for E2E
         run: npm run e2e:build
         working-directory: ./web
+        env:
+          # vite OOM'd on the default ~2GB heap while bundling this branch
+          NODE_OPTIONS: --max-old-space-size=4096
       - name: Run E2E tests
         run: npm run e2e
         working-directory: ./web

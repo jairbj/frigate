@@ -6,7 +6,7 @@ import threading
 from collections.abc import Iterable, Iterator
 from multiprocessing.synchronize import Event as MpEvent
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from peewee import SQL, fn
 
@@ -147,7 +147,9 @@ class StorageMaintainer(threading.Thread):
 
     @staticmethod
     def _stream_recordings_query(stream: RecordStreamEnum) -> Iterator[Any]:
-        return (
+        # peewee's Query.iterator() is typed as returning Any
+        return cast(
+            Iterator[Any],
             Recordings.select(
                 Recordings.id,
                 Recordings.camera,
@@ -159,7 +161,7 @@ class StorageMaintainer(threading.Thread):
             .where(Recordings.stream == stream.value)
             .order_by(Recordings.start_time.asc())
             .namedtuples()
-            .iterator()
+            .iterator(),
         )
 
     @staticmethod
