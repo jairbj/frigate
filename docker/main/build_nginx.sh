@@ -2,7 +2,7 @@
 
 set -euxo pipefail
 
-NGINX_VERSION="1.27.4"
+NGINX_VERSION="1.30.7"
 VOD_MODULE_VERSION="v1.9.1"
 SET_MISC_MODULE_VERSION="v0.33"
 NGX_DEVEL_KIT_VERSION="v0.3.3"
@@ -39,14 +39,14 @@ patch -d /tmp/nginx-vod-module/ -p1 << 'EOF'
 --- a/vod/avc_hevc_parser.c
 +++ b/vod/avc_hevc_parser.c
 @@ -2,6 +2,9 @@
- 
+
  bool_t
  avc_hevc_parser_rbsp_trailing_bits(bit_reader_state_t* reader) {
 +	// https://github.com/blakeblackshear/frigate/issues/4572
 +	return TRUE;
 +
  	uint32_t one_bit;
- 
+
  	if (reader->stream.eof_reached) {
 EOF
 

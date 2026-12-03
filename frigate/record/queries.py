@@ -2,6 +2,7 @@
 
 import operator
 from functools import reduce
+from typing import cast
 
 from peewee import Expression
 
@@ -11,7 +12,11 @@ from frigate.record.types import RecordStreamEnum
 
 def overlaps(start_ts: float, end_ts: float) -> Expression:
     """Segments overlapping [start_ts, end_ts]."""
-    return (Recordings.end_time >= start_ts) & (Recordings.start_time <= end_ts)
+    # peewee's & on Field comparisons is typed as Any
+    return cast(
+        Expression,
+        (Recordings.end_time >= start_ts) & (Recordings.start_time <= end_ts),
+    )
 
 
 def for_stream(stream: RecordStreamEnum | None) -> Expression | None:
