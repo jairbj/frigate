@@ -63,13 +63,17 @@ def _build_watchdog(config: FrigateConfig) -> CameraWatchdog:
     watchdog.latest_invalid_segment_time = defaultdict(float)
     watchdog.latest_cache_segment_time = defaultdict(float)
     watchdog.record_enable_time = None
+    # set after a stale-stream restart so the next pass does not immediately
+    # restart again; None outside that window
+    watchdog.record_grace_until = None
     watchdog.detect_process_secondary_stream = None
     # 10s segments -> max(120, 2*10+30) == 120s
     watchdog.record_stale_threshold = {s.value: 120 for s in RecordStreamEnum}
 
     watchdog._last_detect_status = None
     watchdog._last_record_status = {}
-    watchdog._last_status_update_time = 0.0
+    watchdog._last_detect_status_update_time = 0.0
+    watchdog._last_record_status_update_time = {}
     watchdog._stall_timestamps = deque()
     watchdog._stall_active = False
     watchdog.fps_overflow_count = 0
