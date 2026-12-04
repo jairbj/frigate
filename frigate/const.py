@@ -23,7 +23,7 @@ SHM_FRAMES_VAR = "SHM_MAX_FRAMES"
 
 REDACTED_CREDENTIAL_SENTINEL = "__FRIGATE_SAVED_CREDENTIAL__"
 
-# Stream type constants
+# Stream type constants for main and sub recordings
 
 STREAM_TYPE_MAIN = "main"
 STREAM_TYPE_SUB = "sub"
