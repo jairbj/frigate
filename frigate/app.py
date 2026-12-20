@@ -37,6 +37,7 @@ from frigate.const import (
     CLIPS_DIR,
     CONFIG_DIR,
     EXPORT_DIR,
+    EXPORT_STAGING_DIR,
     FACE_DIR,
     MODEL_CACHE_DIR,
     RECORD_DIR,
@@ -132,6 +133,7 @@ class FrigateApp:
             CACHE_DIR,
             MODEL_CACHE_DIR,
             EXPORT_DIR,
+            EXPORT_STAGING_DIR,
         ]
 
         if self.config.face_recognition.enabled:

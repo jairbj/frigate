@@ -38,7 +38,10 @@ def _make_exporter(
     exporter.ffmpeg_input_args = ffmpeg_input_args
     exporter.ffmpeg_output_args = ffmpeg_output_args
     exporter.cpu_fallback = False
+    exporter.chapters = None
     exporter.on_progress = on_progress
+    exporter.staged_runs = []
+    exporter._coverage = None
     return exporter
 
 
